@@ -5,6 +5,7 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
 
     <application
+        android:name=".MorseApplication"
         android:allowBackup="false"
         android:icon="@drawable/ic_app"
         android:usesCleartextTraffic="true"

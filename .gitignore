@@ -20,6 +20,8 @@ __pycache__/
 # Runtime output
 logs/
 *.log
+test-results/
+tmp-air2-*.png
 
 # Local model weights
 models/
