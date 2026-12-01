@@ -14,6 +14,14 @@ if (-not $env:JAVA_HOME) {
     $env:JAVA_HOME = $javaHomes[0]
 }
 
+if (-not $env:ANDROID_HOME -and -not $env:ANDROID_SDK_ROOT) {
+    $androidSdk = Join-Path $env:LOCALAPPDATA "Android\Sdk"
+    if (-not (Test-Path (Join-Path $androidSdk "platforms"))) {
+        throw "Android SDK was not found. Install it or set ANDROID_HOME."
+    }
+    $env:ANDROID_HOME = $androidSdk
+}
+
 Push-Location $repoRoot
 try {
     & $gradle testDebugUnitTest assembleDebug
